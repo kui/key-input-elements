@@ -35,7 +35,10 @@ To match keyboard events against a key pattern such as `Ctrl + KeyA`, import `Ke
 To match keyboard events against several key patterns, import `KeyHoldTracker` from `key-input-elements/key-hold-tracker` instead of creating a matcher for each pattern. A tracker keeps the held keys once for all the patterns, so each event is passed to it only once. `keydown()` and `keyup()` return a stroke of the event, which answers `holds(pattern)` by the rule of `KeyHoldMatcher` and `is(pattern)` by the rule of `KeyInputMatcher`. A `null` pattern never matches.
 
 ```js
-import { KeyHoldTracker } from "key-input-elements/key-hold-tracker";
+import {
+  KeyHoldTracker,
+  resetOnBlur,
+} from "key-input-elements/key-hold-tracker";
 import { KeyInput } from "key-input-elements/key-input";
 
 const keys = new KeyHoldTracker();
@@ -50,10 +53,10 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => {
   if (!keys.keyup(e).holds(peek)) hidePeek();
 });
-// A keyup that never reaches the page, e.g. after the focus moves to another
-// window, leaves its key held.
-addEventListener("blur", () => keys.reset());
+resetOnBlur(keys);
 ```
+
+A keyup that never reaches the page, e.g. after the focus moves to another window, leaves its key held. The tracker forgets a held modifier key when a later event has its flag, such as `ctrlKey`, set to `false`. For the other keys, `resetOnBlur(keys)` calls `keys.reset()` on each `blur` of the window, and returns a function that removes the listener. Pass an `EventTarget` as the second argument to listen on another target. A `KeyHoldMatcher` or a `KeyInputMatcher` can be passed instead of a tracker.
 
 To compare key patterns by the same rules as the matchers, import `KeyInput` from `key-input-elements/key-input`. Use `equals` to check whether two patterns are the same keys, and `isSubsetOf` to check whether pressing one pattern also matches the other. `toString()` is a display form that merges the left and right modifier keys (`ShiftLeft` becomes `Shift`). It keeps the order of the pressed keys, so do not compare strings to compare patterns.
 

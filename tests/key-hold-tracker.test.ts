@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { KeyHoldTracker } from "../ts/key-hold-tracker.ts";
+import { KeyHoldTracker, resetOnBlur } from "../ts/key-hold-tracker.ts";
+import { KeyHoldMatcher } from "../ts/event-matchers/key-hold.ts";
 import { KeyInput } from "../ts/key-input.ts";
 
 function parse(pattern: string): KeyInput {
@@ -109,5 +110,116 @@ describe("KeyHoldTracker", () => {
       types: "./types/key-hold-tracker.d.ts",
       default: "./js/key-hold-tracker.js",
     });
+  });
+});
+
+describe("KeyHoldTracker with a lost keyup", () => {
+  it("forgets a modifier key whose flag is false on a later keydown", () => {
+    const tracker = new KeyHoldTracker();
+    tracker.keydown({ type: "keydown", code: "ControlLeft", ctrlKey: true });
+    // Ctrl + Tab moves the focus to another tab, and the keyups are lost.
+    tracker.keydown({ type: "keydown", code: "Tab", ctrlKey: true });
+    const stroke = tracker.keydown({
+      type: "keydown",
+      code: "KeyF",
+      ctrlKey: false,
+      shiftKey: false,
+      altKey: false,
+      metaKey: false,
+    });
+
+    expect(stroke.holds(parse("ControlLeft"), { rawMod: true })).toBe(false);
+    expect(stroke.holds(parse("Tab + KeyF"))).toBe(true);
+    expect(stroke.is(parse("Tab + KeyF"))).toBe(true);
+  });
+
+  it("forgets both sides of a modifier key on a later keyup", () => {
+    const tracker = new KeyHoldTracker();
+    tracker.keydown({ type: "keydown", code: "ShiftLeft", shiftKey: true });
+    tracker.keydown({ type: "keydown", code: "ShiftRight", shiftKey: true });
+    tracker.keydown({ type: "keydown", code: "KeyA", shiftKey: true });
+    const stroke = tracker.keyup({
+      type: "keyup",
+      code: "KeyA",
+      shiftKey: false,
+    });
+
+    expect(stroke.is(parse("KeyA"))).toBe(true);
+    expect(stroke.holds(parse("ShiftLeft"), { rawMod: true })).toBe(false);
+    expect(stroke.holds(parse("ShiftRight"), { rawMod: true })).toBe(false);
+  });
+
+  it("keeps the released modifier key for is() of its keyup", () => {
+    const tracker = new KeyHoldTracker();
+    tracker.keydown({ type: "keydown", code: "AltLeft", altKey: true });
+    tracker.keydown({ type: "keydown", code: "KeyX", altKey: true });
+    const stroke = tracker.keyup({
+      type: "keyup",
+      code: "AltLeft",
+      altKey: false,
+    });
+
+    expect(stroke.is(parse("AltLeft + KeyX"), { rawMod: true })).toBe(true);
+    expect(stroke.holds(parse("KeyX"))).toBe(true);
+    expect(stroke.holds(parse("AltLeft"), { rawMod: true })).toBe(false);
+  });
+
+  it("keeps a modifier key when the flag is missing", () => {
+    const tracker = new KeyHoldTracker();
+    tracker.keydown({ type: "keydown", code: "MetaLeft", metaKey: true });
+    const stroke = tracker.keydown({ type: "keydown", code: "KeyK" });
+
+    expect(stroke.holds(parse("MetaLeft + KeyK"), { rawMod: true })).toBe(true);
+  });
+
+  it("still holds a non-modifier key until reset()", () => {
+    const tracker = new KeyHoldTracker();
+    tracker.keydown({ type: "keydown", code: "Tab" });
+    const stroke = tracker.keydown({
+      type: "keydown",
+      code: "KeyF",
+      ctrlKey: false,
+    });
+
+    expect(stroke.holds(parse("Tab"))).toBe(true);
+  });
+});
+
+describe("resetOnBlur", () => {
+  it("resets the tracker on each blur of the target until removed", () => {
+    const tracker = new KeyHoldTracker();
+    const target = new EventTarget();
+    const remove = resetOnBlur(tracker, target);
+
+    keydowns(tracker, "Tab");
+    target.dispatchEvent(new Event("blur"));
+    expect(
+      tracker.keydown({ type: "keydown", code: "KeyF" }).holds(parse("Tab")),
+    ).toBe(false);
+
+    keydowns(tracker, "Tab");
+    target.dispatchEvent(new Event("blur"));
+    expect(
+      tracker.keydown({ type: "keydown", code: "KeyF" }).holds(parse("Tab")),
+    ).toBe(false);
+
+    remove();
+    keydowns(tracker, "Tab");
+    target.dispatchEvent(new Event("blur"));
+    expect(
+      tracker.keydown({ type: "keydown", code: "KeyF" }).holds(parse("Tab")),
+    ).toBe(true);
+  });
+
+  it("resets a matcher too", () => {
+    const matcher = new KeyHoldMatcher(parse("Tab"));
+    const target = new EventTarget();
+    resetOnBlur(matcher, target);
+
+    matcher.keydown({ type: "keydown", code: "Tab" });
+    target.dispatchEvent(new Event("blur"));
+    expect(matcher.keydown({ type: "keydown", code: "KeyF" }).match()).toBe(
+      false,
+    );
   });
 });

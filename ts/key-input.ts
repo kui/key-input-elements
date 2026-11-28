@@ -11,7 +11,7 @@ export interface KeyInputLike extends Partial<Record<ModFlagName, boolean>> {
 const capitalizedModKeys = Object.fromEntries(
   modKeyCodeList.map(([mod]) => [
     mod,
-    (mod[0].toUpperCase() + mod.slice(1)) as Capitalize<typeof mod>,
+    (mod.charAt(0).toUpperCase() + mod.slice(1)) as Capitalize<typeof mod>,
   ]),
 ) as Record<ModName, Capitalize<ModName>>;
 const capitalizedModKeyList = Object.entries(capitalizedModKeys) as [
@@ -98,25 +98,20 @@ export class KeyInput implements KeyInputLike {
     const key: KeyInputLike = { code: "" };
     const history = new CodeHistory();
 
-    // Parse modifier keys
-    while (splitted.length > 1) {
-      const m = splitted[0].toLowerCase();
-      if (isModName(m)) {
-        key[`${m}Key`] = true;
-        splitted.shift();
-        continue;
-      }
-      // Reach here if `m` is not a modifier key.
-      break;
+    // Parse modifier keys. The last one is never a modifier key.
+    let modCount = 0;
+    for (const s of splitted.slice(0, -1)) {
+      const m = s.toLowerCase();
+      if (!isModName(m)) break;
+      key[`${m}Key`] = true;
+      modCount++;
     }
 
     // Parse holding keys
-    while (splitted.length > 0) {
-      const c = splitted[0];
+    for (const c of splitted.slice(modCount)) {
       history.put(c);
       const modFlag = codeToModFlag(c);
       if (modFlag) key[modFlag] = true;
-      splitted.shift();
     }
 
     // Parse new key

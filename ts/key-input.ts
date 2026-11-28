@@ -92,9 +92,19 @@ export class KeyInput implements KeyInputLike {
    * KeyA + KeyS + KeyD
    * ```
    *
+   * @returns `null` if the pattern is empty or contains only whitespace,
+   * which means no key is assigned. Also `null` if any key in the pattern is
+   * empty, such as `Ctrl +` or `KeyA + + KeyB`, because such a pattern never
+   * matches.
    */
-  static parse(pattern: string): KeyInput {
-    const splitted = pattern.split(/ *\+ */);
+  static parse(pattern: string): KeyInput | null {
+    const trimmed = pattern.trim();
+    if (trimmed === "") return null;
+    const splitted = trimmed.split(/ *\+ */);
+    if (splitted.includes("")) {
+      console.warn("Invalid key pattern: %s", pattern);
+      return null;
+    }
     const key: KeyInputLike = { code: "" };
     const history = new CodeHistory();
 
@@ -116,9 +126,6 @@ export class KeyInput implements KeyInputLike {
 
     // Parse new key
     key.code = history.last() ?? "";
-    if (key.code === "") {
-      console.warn("Invalid key pattern: %s", pattern);
-    }
     return new KeyInput(key, history);
   }
 

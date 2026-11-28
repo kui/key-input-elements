@@ -1,9 +1,15 @@
 import { KeyInputMatcher } from "../../ts/event-matchers/key-input.ts";
 
+function parse(pattern: string): KeyInputMatcher {
+  const parsed = KeyInputMatcher.parse(pattern);
+  if (!parsed) throw new Error(`Unexpected null for the pattern: ${pattern}`);
+  return parsed;
+}
+
 describe("EventMatcher", () => {
   describe("keydown", () => {
     it("should return a matcher", () => {
-      const m = KeyInputMatcher.parse("KeyA");
+      const m = parse("KeyA");
 
       const matcher1 = m.keydown({ code: "KeyA", type: "keydown" });
       expect(matcher1.match()).toBe(true);
@@ -21,7 +27,7 @@ describe("EventMatcher", () => {
       expect(matcher2.match({ historySensitive: "ignore" })).toBe(false);
     });
     it("should return a matcher with modifier keys", () => {
-      const m = KeyInputMatcher.parse("Ctrl + KeyA");
+      const m = parse("Ctrl + KeyA");
 
       m.keydown({ type: "keydown", ctrlKey: true, code: "ControlLeft" });
       const matcher1 = m.keydown({
@@ -36,7 +42,7 @@ describe("EventMatcher", () => {
       m.reset();
     });
     it("should return a matcher with multi keys", () => {
-      const m = KeyInputMatcher.parse("Ctrl + Alt + KeyA + KeyB + KeyC");
+      const m = parse("Ctrl + Alt + KeyA + KeyB + KeyC");
       m.keydown({ type: "keydown", ctrlKey: true, code: "ControlLeft" });
       m.keydown({
         type: "keydown",
@@ -134,10 +140,29 @@ describe("EventMatcher", () => {
 
   describe("keyup", () => {
     it("should return a matcher", () => {
-      const m = KeyInputMatcher.parse("KeyA");
+      const m = parse("KeyA");
       m.keydown({ type: "keydown", code: "KeyA" });
       const matcher = m.keyup({ type: "keyup", code: "KeyA" });
       expect(matcher.match()).toBe(true);
+    });
+  });
+
+  describe("parse", () => {
+    it.each(["", " ", "Ctrl +", "KeyA + + KeyB"])(
+      "returns null for the empty or invalid pattern %j",
+      (pattern) => {
+        const warn = jest
+          .spyOn(console, "warn")
+          .mockImplementation(() => undefined);
+        expect(KeyInputMatcher.parse(pattern)).toBeNull();
+        warn.mockRestore();
+      },
+    );
+
+    it("returns a matcher for a valid pattern", () => {
+      expect(KeyInputMatcher.parse(" Ctrl + KeyA ")).toBeInstanceOf(
+        KeyInputMatcher,
+      );
     });
   });
 });

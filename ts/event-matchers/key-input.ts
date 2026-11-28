@@ -40,8 +40,13 @@ export class KeyInputMatcher {
 
   constructor(private readonly targetInput: KeyInput) {}
 
-  static parse(pattern: string) {
-    return new KeyInputMatcher(KeyInput.parse(pattern));
+  /**
+   * @returns `null` for the patterns that {@link KeyInput.parse} returns
+   * `null` for.
+   */
+  static parse(pattern: string): KeyInputMatcher | null {
+    const targetInput = KeyInput.parse(pattern);
+    return targetInput && new KeyInputMatcher(targetInput);
   }
 
   keydown(event: KeyboardEventLike): Matcher {

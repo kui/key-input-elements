@@ -1,0 +1,657 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys ControlLeft 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "+ControlLeft:ctrl hold=11 input=00011",
+  "+AltLeft:ctrl,alt hold=11 input=00000",
+  "+KeyC:ctrl,alt hold=11 input=00000",
+  "-KeyC:ctrl,alt hold=11 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+AltLeft:ctrl,alt hold=00 input=00000",
+  "+KeyC:ctrl,alt hold=11 input=10111",
+  "-KeyC:ctrl,alt hold=00 input=10111",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys Ctrl + KeyA 1`] = `
+[
+  "+KeyA hold=01 input=01001",
+  "+KeyB hold=01 input=00000",
+  "+ControlLeft:ctrl hold=11 input=00000",
+  "+AltLeft:ctrl,alt hold=11 input=00000",
+  "+KeyC:ctrl,alt hold=11 input=00000",
+  "-KeyC:ctrl,alt hold=11 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys KeyA + KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=11111",
+  "+ControlLeft:ctrl hold=11 input=00000",
+  "+AltLeft:ctrl,alt hold=11 input=00000",
+  "+KeyC:ctrl,alt hold=11 input=00000",
+  "-KeyC:ctrl,alt hold=11 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys KeyA 1`] = `
+[
+  "+KeyA hold=11 input=11111",
+  "+KeyB hold=11 input=00000",
+  "+ControlLeft:ctrl hold=11 input=00000",
+  "+AltLeft:ctrl,alt hold=11 input=00000",
+  "+KeyC:ctrl,alt hold=11 input=00000",
+  "-KeyC:ctrl,alt hold=11 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys KeyB + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00011",
+  "+KeyB hold=11 input=11000",
+  "+ControlLeft:ctrl hold=11 input=00000",
+  "+AltLeft:ctrl,alt hold=11 input=00000",
+  "+KeyC:ctrl,alt hold=11 input=00000",
+  "-KeyC:ctrl,alt hold=11 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=00011",
+  "+ControlLeft:ctrl hold=11 input=00000",
+  "+AltLeft:ctrl,alt hold=11 input=00000",
+  "+KeyC:ctrl,alt hold=11 input=00000",
+  "-KeyC:ctrl,alt hold=11 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl alt with held keys ShiftLeft + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00001",
+  "+KeyB hold=00 input=00000",
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+AltLeft:ctrl,alt hold=00 input=00000",
+  "+KeyC:ctrl,alt hold=00 input=00000",
+  "-KeyC:ctrl,alt hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key ControlLeft 1`] = `
+[
+  "+ControlLeft:ctrl hold=11 input=11111",
+  "+KeyA:ctrl hold=11 input=00000",
+  "-KeyA:ctrl hold=11 input=00000",
+  "-ControlLeft hold=00 input=01001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+KeyA:ctrl hold=00 input=00000",
+  "-KeyA:ctrl hold=00 input=00000",
+  "-ControlLeft hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key Ctrl + KeyA 1`] = `
+[
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+KeyA:ctrl hold=11 input=10111",
+  "-KeyA:ctrl hold=00 input=10111",
+  "-ControlLeft hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key KeyA + KeyB 1`] = `
+[
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+KeyA:ctrl hold=00 input=00000",
+  "-KeyA:ctrl hold=00 input=00000",
+  "-ControlLeft hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key KeyA 1`] = `
+[
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+KeyA:ctrl hold=11 input=00001",
+  "-KeyA:ctrl hold=00 input=00001",
+  "-ControlLeft hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key KeyB + KeyA 1`] = `
+[
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+KeyA:ctrl hold=00 input=00001",
+  "-KeyA:ctrl hold=00 input=00001",
+  "-ControlLeft hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key KeyB 1`] = `
+[
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+KeyA:ctrl hold=00 input=00000",
+  "-KeyA:ctrl hold=00 input=00000",
+  "-ControlLeft hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results ctrl then key ShiftLeft + KeyA 1`] = `
+[
+  "+ControlLeft:ctrl hold=00 input=00000",
+  "+KeyA:ctrl hold=00 input=00001",
+  "-KeyA:ctrl hold=00 input=00001",
+  "-ControlLeft hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat ControlLeft 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=00 input=00000",
+  "+KeyA hold=00 input=00000",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=00 input=00000",
+  "+KeyA hold=00 input=00000",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat Ctrl + KeyA 1`] = `
+[
+  "+KeyA hold=01 input=01001",
+  "+KeyB hold=01 input=00000",
+  "+KeyA hold=01 input=00001",
+  "+KeyA hold=01 input=00001",
+  "-KeyB hold=01 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat KeyA + KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=11111",
+  "+KeyA hold=11 input=11000",
+  "+KeyA hold=11 input=11000",
+  "-KeyB hold=00 input=11011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat KeyA 1`] = `
+[
+  "+KeyA hold=11 input=11111",
+  "+KeyB hold=11 input=00000",
+  "+KeyA hold=11 input=00011",
+  "+KeyA hold=11 input=00011",
+  "-KeyB hold=11 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat KeyB + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00011",
+  "+KeyB hold=11 input=11000",
+  "+KeyA hold=11 input=11111",
+  "+KeyA hold=11 input=11111",
+  "-KeyB hold=00 input=11100",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=00011",
+  "+KeyA hold=11 input=00000",
+  "+KeyA hold=11 input=00000",
+  "-KeyB hold=00 input=00011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results key repeat ShiftLeft + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00001",
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=00 input=00001",
+  "+KeyA hold=00 input=00001",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held ControlLeft 1`] = `
+[
+  "-KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "-KeyC hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "-KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "-KeyC hold=00 input=00001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held Ctrl + KeyA 1`] = `
+[
+  "-KeyA hold=00 input=00001",
+  "+KeyB hold=00 input=00000",
+  "-KeyC hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held KeyA + KeyB 1`] = `
+[
+  "-KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00011",
+  "-KeyC hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held KeyA 1`] = `
+[
+  "-KeyA hold=00 input=00011",
+  "+KeyB hold=00 input=00000",
+  "-KeyC hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held KeyB + KeyA 1`] = `
+[
+  "-KeyA hold=00 input=00011",
+  "+KeyB hold=00 input=00000",
+  "-KeyC hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held KeyB 1`] = `
+[
+  "-KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=11111",
+  "-KeyC hold=11 input=11100",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results keyup of a key not held ShiftLeft + KeyA 1`] = `
+[
+  "-KeyA hold=00 input=00001",
+  "+KeyB hold=00 input=00000",
+  "-KeyC hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held ControlLeft 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "reset",
+  "+KeyC hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "reset",
+  "+KeyC hold=00 input=00001",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held Ctrl + KeyA 1`] = `
+[
+  "+KeyA hold=01 input=01001",
+  "+KeyB hold=01 input=00000",
+  "reset",
+  "+KeyC hold=00 input=00000",
+  "-KeyA hold=00 input=00001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held KeyA + KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=11111",
+  "reset",
+  "+KeyC hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held KeyA 1`] = `
+[
+  "+KeyA hold=11 input=11111",
+  "+KeyB hold=11 input=00000",
+  "reset",
+  "+KeyC hold=00 input=00000",
+  "-KeyA hold=00 input=00011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held KeyB + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00011",
+  "+KeyB hold=11 input=11000",
+  "reset",
+  "+KeyC hold=00 input=00000",
+  "-KeyA hold=00 input=00011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=00011",
+  "reset",
+  "+KeyC hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results reset while held ShiftLeft + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00001",
+  "+KeyB hold=00 input=00000",
+  "reset",
+  "+KeyC hold=00 input=00000",
+  "-KeyA hold=00 input=00001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first ControlLeft 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=00 input=00000",
+  "-ShiftLeft hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=00 input=00000",
+  "-ShiftLeft hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first Ctrl + KeyA 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=01 input=00001",
+  "-ShiftLeft hold=01 input=00000",
+  "-KeyA hold=00 input=01001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first KeyA + KeyB 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=00 input=00000",
+  "-ShiftLeft hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first KeyA 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=11 input=00001",
+  "-ShiftLeft hold=11 input=10100",
+  "-KeyA hold=00 input=11111",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first KeyB + KeyA 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=00 input=00001",
+  "-ShiftLeft hold=00 input=00000",
+  "-KeyA hold=00 input=00011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first KeyB 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=00 input=00000",
+  "-ShiftLeft hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results shift released first ShiftLeft + KeyA 1`] = `
+[
+  "+ShiftLeft:shift hold=00 input=00000",
+  "+KeyA:shift hold=11 input=11111",
+  "-ShiftLeft hold=00 input=01000",
+  "-KeyA hold=00 input=00001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key ControlLeft 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key Ctrl + KeyA 1`] = `
+[
+  "+KeyA hold=01 input=01001",
+  "-KeyA hold=00 input=01001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key KeyA + KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key KeyA 1`] = `
+[
+  "+KeyA hold=11 input=11111",
+  "-KeyA hold=00 input=11111",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key KeyB + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00011",
+  "-KeyA hold=00 input=00011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results single key ShiftLeft + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00001",
+  "-KeyA hold=00 input=00001",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order ControlLeft 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order Ctrl + KeyA 1`] = `
+[
+  "+KeyA hold=01 input=01001",
+  "+KeyB hold=01 input=00000",
+  "-KeyA hold=00 input=00001",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order KeyA + KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=11111",
+  "-KeyA hold=00 input=11100",
+  "-KeyB hold=00 input=00011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order KeyA 1`] = `
+[
+  "+KeyA hold=11 input=11111",
+  "+KeyB hold=11 input=00000",
+  "-KeyA hold=00 input=00011",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order KeyB + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00011",
+  "+KeyB hold=11 input=11000",
+  "-KeyA hold=00 input=11011",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order KeyB 1`] = `
+[
+  "+KeyA hold=00 input=00000",
+  "+KeyB hold=11 input=00011",
+  "-KeyA hold=11 input=00000",
+  "-KeyB hold=00 input=11111",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in order ShiftLeft + KeyA 1`] = `
+[
+  "+KeyA hold=00 input=00001",
+  "+KeyB hold=00 input=00000",
+  "-KeyA hold=00 input=00001",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse ControlLeft 1`] = `
+[
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse Ctrl + Alt + KeyA + KeyB + KeyC 1`] = `
+[
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=00 input=00000",
+  "-KeyA hold=00 input=00000",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse Ctrl + KeyA 1`] = `
+[
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=01 input=00001",
+  "-KeyA hold=00 input=00001",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse KeyA + KeyB 1`] = `
+[
+  "+KeyB hold=00 input=00011",
+  "+KeyA hold=11 input=11000",
+  "-KeyA hold=00 input=11000",
+  "-KeyB hold=00 input=00011",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse KeyA 1`] = `
+[
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=11 input=00011",
+  "-KeyA hold=00 input=00011",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse KeyB + KeyA 1`] = `
+[
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=11 input=11111",
+  "-KeyA hold=00 input=11111",
+  "-KeyB hold=00 input=00000",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse KeyB 1`] = `
+[
+  "+KeyB hold=11 input=11111",
+  "+KeyA hold=11 input=00000",
+  "-KeyA hold=11 input=00000",
+  "-KeyB hold=00 input=11111",
+]
+`;
+
+exports[`KeyHoldMatcher and KeyInputMatcher results two keys released in reverse ShiftLeft + KeyA 1`] = `
+[
+  "+KeyB hold=00 input=00000",
+  "+KeyA hold=00 input=00001",
+  "-KeyA hold=00 input=00001",
+  "-KeyB hold=00 input=00000",
+]
+`;

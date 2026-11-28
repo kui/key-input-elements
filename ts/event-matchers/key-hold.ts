@@ -46,8 +46,13 @@ export class KeyHoldMatcher {
 
   constructor(private readonly targetInput: KeyInput) {}
 
-  static parse(pattern: string) {
-    return new KeyHoldMatcher(KeyInput.parse(pattern));
+  /**
+   * @returns `null` for the patterns that {@link KeyInput.parse} returns
+   * `null` for.
+   */
+  static parse(pattern: string): KeyHoldMatcher | null {
+    const targetInput = KeyInput.parse(pattern);
+    return targetInput && new KeyHoldMatcher(targetInput);
   }
 
   keydown(event: KeyboardEventLike): Matcher {

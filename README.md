@@ -44,6 +44,20 @@ KeyInput.parse("Space").isSubsetOf(KeyInput.parse("Space + KeyF")); // true
 KeyInput.parse("ShiftLeft + KeyA").toString(); // "Shift + KeyA"
 ```
 
+`KeyInput.parse()`, `KeyInputMatcher.parse()`, and `KeyHoldMatcher.parse()` return `null` when the pattern has no key to match:
+
+- An empty pattern, or one with only whitespace, means that no key is assigned. It returns `null` without a warning.
+- A pattern with an empty key, such as `Ctrl +` or `KeyA + + KeyB`, is invalid. It returns `null` and logs a warning.
+
+```js
+import { KeyInputMatcher } from "key-input-elements/event-matchers/key-input";
+
+const matcher = KeyInputMatcher.parse(pattern);
+if (matcher === null) {
+  // No key is assigned to this action.
+}
+```
+
 See [demo](https://kui.github.io/key-input-elements/) for details.
 
 ## Browser support

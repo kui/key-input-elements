@@ -32,6 +32,18 @@ Without a bundler, import `js/key-input-registerer.js` of the package by its pat
 
 To match keyboard events against a key pattern such as `Ctrl + KeyA`, import `KeyInputMatcher` from `key-input-elements/event-matchers/key-input`, or `KeyHoldMatcher` from `key-input-elements/event-matchers/key-hold`.
 
+To compare key patterns by the same rules as the matchers, import `KeyInput` from `key-input-elements/key-input`.
+
+```js
+import { KeyInput } from "key-input-elements/key-input";
+
+const a = KeyInput.parse("ShiftLeft + KeyA");
+const b = KeyInput.parse("Shift + KeyA");
+a.equals(b); // true
+KeyInput.parse("Space").isSubsetOf(KeyInput.parse("Space + KeyF")); // true
+a.toString(); // "Shift + KeyA": use it as the normalized form of a pattern
+```
+
 See [demo](https://kui.github.io/key-input-elements/) for details.
 
 ## Browser support

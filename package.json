@@ -18,6 +18,10 @@
       "types": "./types/event-matchers/key-input.d.ts",
       "default": "./js/event-matchers/key-input.js"
     },
+    "./key-input": {
+      "types": "./types/key-input.d.ts",
+      "default": "./js/key-input.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

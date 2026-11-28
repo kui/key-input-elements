@@ -87,7 +87,7 @@ export class CodeHistory {
 
   isSubsetOf(
     other: CodeHistory,
-    { ignoreMod = false }: { ignoreMod: boolean },
+    { ignoreMod }: { ignoreMod: boolean },
   ): boolean {
     if (ignoreMod) {
       return this.history.every((c) => allModKeyCodes.has(c) || other.has(c));

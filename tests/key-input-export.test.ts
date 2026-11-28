@@ -14,14 +14,18 @@ describe("key-input-elements/key-input", () => {
     });
   });
 
-  it("normalizes patterns with toString()", () => {
+  it("merges the left and right modifier keys in toString()", () => {
     expect(KeyInput.parse("ShiftLeft + KeyA").toString()).toBe("Shift + KeyA");
   });
 
   it("compares patterns with the matchers' rules", () => {
-    const a = KeyInput.parse("ShiftLeft + KeyA");
-    const b = KeyInput.parse("Shift + KeyA");
-    expect(a.equals(b)).toBe(true);
+    const ab = KeyInput.parse("KeyA + KeyB");
+    const ba = KeyInput.parse("KeyB + KeyA");
+    expect(ab.equals(ba)).toBe(true);
+    expect(ab.toString()).not.toBe(ba.toString());
+    expect(
+      KeyInput.parse("ShiftLeft + KeyA").equals(KeyInput.parse("Shift + KeyA")),
+    ).toBe(true);
     expect(
       KeyInput.parse("Space").isSubsetOf(KeyInput.parse("Space + KeyF")),
     ).toBe(true);

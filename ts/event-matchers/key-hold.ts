@@ -1,10 +1,10 @@
-import type { KeyInputLike } from "../key-input.js";
-import { CodeHistory } from "../code-history.js";
+import type {
+  KeyboardEventLike,
+  KeyHoldOptions,
+  KeyStroke,
+} from "../key-hold-tracker.js";
+import { KeyHoldTracker } from "../key-hold-tracker.js";
 import { KeyInput } from "../key-input.js";
-
-interface KeyboardEventLike extends KeyInputLike {
-  type: string;
-}
 
 interface Matcher {
   /**
@@ -34,15 +34,11 @@ interface Matcher {
    * @returns `true` if the latest history is a superset of the target history,
    * otherwise `false`.
    */
-  match(o?: Option): boolean;
-}
-
-interface Option {
-  rawMod?: boolean;
+  match(o?: KeyHoldOptions): boolean;
 }
 
 export class KeyHoldMatcher {
-  private readonly currentHistory = new CodeHistory();
+  readonly #tracker = new KeyHoldTracker();
 
   constructor(private readonly targetInput: KeyInput) {}
 
@@ -56,30 +52,18 @@ export class KeyHoldMatcher {
   }
 
   keydown(event: KeyboardEventLike): Matcher {
-    if (event.type !== "keydown") {
-      console.warn("Unexpected event type: %s", event.type);
-    }
-    this.currentHistory.put(event.code);
-    return this.buildMatcher(event);
+    return this.#matcher(this.#tracker.keydown(event));
   }
 
   keyup(event: KeyboardEventLike): Matcher {
-    if (event.type !== "keyup") {
-      console.warn("Unexpected event type: %s", event.type);
-    }
-    this.currentHistory.remove(event.code);
-    return this.buildMatcher(event);
-  }
-
-  private buildMatcher(event: KeyboardEventLike): Matcher {
-    const key = new KeyInput(event, this.currentHistory.copy());
-    return {
-      match: ({ rawMod = false }: Option = {}) =>
-        this.targetInput.isSubsetOf(key, rawMod),
-    };
+    return this.#matcher(this.#tracker.keyup(event));
   }
 
   reset() {
-    this.currentHistory.clear();
+    this.#tracker.reset();
+  }
+
+  #matcher(stroke: KeyStroke): Matcher {
+    return { match: (o?: KeyHoldOptions) => stroke.holds(this.targetInput, o) };
   }
 }

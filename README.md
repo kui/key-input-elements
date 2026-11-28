@@ -32,6 +32,29 @@ Without a bundler, import `js/key-input-registerer.js` of the package by its pat
 
 To match keyboard events against a key pattern such as `Ctrl + KeyA`, import `KeyInputMatcher` from `key-input-elements/event-matchers/key-input`, or `KeyHoldMatcher` from `key-input-elements/event-matchers/key-hold`.
 
+To match keyboard events against several key patterns, import `KeyHoldTracker` from `key-input-elements/key-hold-tracker` instead of creating a matcher for each pattern. A tracker keeps the held keys once for all the patterns, so each event is passed to it only once. `keydown()` and `keyup()` return a stroke of the event, which answers `holds(pattern)` by the rule of `KeyHoldMatcher` and `is(pattern)` by the rule of `KeyInputMatcher`. A `null` pattern never matches.
+
+```js
+import { KeyHoldTracker } from "key-input-elements/key-hold-tracker";
+import { KeyInput } from "key-input-elements/key-input";
+
+const keys = new KeyHoldTracker();
+const save = KeyInput.parse("Ctrl + KeyS");
+const peek = KeyInput.parse("Space");
+
+addEventListener("keydown", (e) => {
+  const stroke = keys.keydown(e);
+  if (stroke.is(save)) doSave(); // Ctrl + KeyS is pressed
+  if (stroke.holds(peek)) showPeek(); // Space is held, with or without other keys
+});
+addEventListener("keyup", (e) => {
+  if (!keys.keyup(e).holds(peek)) hidePeek();
+});
+// A keyup that never reaches the page, e.g. after the focus moves to another
+// window, leaves its key held.
+addEventListener("blur", () => keys.reset());
+```
+
 To compare key patterns by the same rules as the matchers, import `KeyInput` from `key-input-elements/key-input`. Use `equals` to check whether two patterns are the same keys, and `isSubsetOf` to check whether pressing one pattern also matches the other. `toString()` is a display form that merges the left and right modifier keys (`ShiftLeft` becomes `Shift`). It keeps the order of the pressed keys, so do not compare strings to compare patterns.
 
 ```js

@@ -1,10 +1,7 @@
-import type { KeyInputEqualsOptions, KeyInputLike } from "../key-input.js";
-import { CodeHistory } from "../code-history.js";
+import type { KeyboardEventLike, KeyStroke } from "../key-hold-tracker.js";
+import type { KeyInputEqualsOptions } from "../key-input.js";
+import { KeyHoldTracker } from "../key-hold-tracker.js";
 import { KeyInput } from "../key-input.js";
-
-interface KeyboardEventLike extends KeyInputLike {
-  type: string;
-}
 
 interface Matcher {
   /**
@@ -36,7 +33,7 @@ interface Matcher {
 }
 
 export class KeyInputMatcher {
-  private readonly currentHistory = new CodeHistory();
+  readonly #tracker = new KeyHoldTracker();
 
   constructor(private readonly targetInput: KeyInput) {}
 
@@ -50,30 +47,20 @@ export class KeyInputMatcher {
   }
 
   keydown(event: KeyboardEventLike): Matcher {
-    if (event.type !== "keydown") {
-      console.warn("Unexpected event type: %s", event.type);
-    }
-    this.currentHistory.put(event.code);
-    return this.buildMatcher(event);
+    return this.#matcher(this.#tracker.keydown(event));
   }
 
   keyup(event: KeyboardEventLike): Matcher {
-    if (event.type !== "keyup") {
-      console.warn("Unexpected event type: %s", event.type);
-    }
-    const matcher = this.buildMatcher(event);
-    this.currentHistory.remove(event.code);
-    return matcher;
-  }
-
-  private buildMatcher(event: KeyboardEventLike): Matcher {
-    const key = new KeyInput(event, this.currentHistory.copy());
-    return {
-      match: (o: KeyInputEqualsOptions = {}) => this.targetInput.equals(key, o),
-    };
+    return this.#matcher(this.#tracker.keyup(event));
   }
 
   reset() {
-    this.currentHistory.clear();
+    this.#tracker.reset();
+  }
+
+  #matcher(stroke: KeyStroke): Matcher {
+    return {
+      match: (o?: KeyInputEqualsOptions) => stroke.is(this.targetInput, o),
+    };
   }
 }

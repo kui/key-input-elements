@@ -22,6 +22,10 @@
       "types": "./types/key-input.d.ts",
       "default": "./js/key-input.js"
     },
+    "./key-hold-tracker": {
+      "types": "./types/key-hold-tracker.d.ts",
+      "default": "./js/key-hold-tracker.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

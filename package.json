@@ -34,6 +34,7 @@
     "lint:eslint": "eslint .",
     "lint:prettier": "prettier --check .",
     "lint:ts": "tsc --noEmit --project ts",
+    "lint:ts-tests": "tsc --noEmit --project .",
     "lint": "run-p -l lint:*",
     "check:package": "publint && attw --pack . --profile esm-only",
     "fix:eslint": "eslint . --fix",

@@ -61,8 +61,12 @@
     "ts-node": "^10.9.2",
     "typescript": "~5.3.3"
   },
-  "engine": {
-    "node": "^20.x"
-  },
-  "repository": "https://github.com/kui/key-input-elements.git"
+  "repository": "https://github.com/kui/key-input-elements.git",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.0.0",
+      "onFail": "warn"
+    }
+  }
 }

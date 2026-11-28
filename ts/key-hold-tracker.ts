@@ -1,5 +1,6 @@
 import type { KeyInputEqualsOptions, KeyInputLike } from "./key-input.js";
 import { CodeHistory } from "./code-history.js";
+import { modKeyCodeList } from "./key-codes.js";
 import { KeyInput } from "./key-input.js";
 
 /** A keyboard event as the tracker reads it. `KeyboardEvent` satisfies it. */
@@ -50,14 +51,17 @@ export interface KeyStroke {
  * tracker can match any number of key patterns.
  *
  * A keyup that never reaches the page leaves its key held, e.g. when the
- * key moves the focus to another window. Call {@link reset} on the `blur`
- * of the window.
+ * key moves the focus to another window. A held modifier key is forgotten
+ * when a later event has its flag, such as `ctrlKey`, set to `false`. For
+ * the other keys, call {@link reset} on the `blur` of the window, e.g. with
+ * {@link resetOnBlur}.
  */
 export class KeyHoldTracker {
   readonly #held = new CodeHistory();
 
   keydown(event: KeyboardEventLike): KeyStroke {
     warnUnexpectedType(event, "keydown");
+    this.#forgetReleasedModifiers(event);
     this.#held.put(event.code);
     const input = new KeyInput(event, this.#held.copy());
     return new Stroke(input, input);
@@ -65,6 +69,7 @@ export class KeyHoldTracker {
 
   keyup(event: KeyboardEventLike): KeyStroke {
     warnUnexpectedType(event, "keyup");
+    this.#forgetReleasedModifiers(event);
     const input = new KeyInput(event, this.#held.copy());
     this.#held.remove(event.code);
     const holding = new KeyInput(event, this.#held.copy());
@@ -75,6 +80,41 @@ export class KeyHoldTracker {
   reset() {
     this.#held.clear();
   }
+
+  /**
+   * Forget the modifier keys whose flag on `event` is `false`, as their
+   * keyup was lost. A missing flag says nothing, so it keeps them. The key
+   * of the event itself is kept: is() of a keyup still needs it.
+   */
+  #forgetReleasedModifiers(event: KeyboardEventLike) {
+    for (const [mod, codes] of modKeyCodeList) {
+      if (event[`${mod}Key`] !== false) continue;
+      for (const code of codes) {
+        if (code !== event.code) this.#held.remove(code);
+      }
+    }
+  }
+}
+
+/**
+ * Call `tracker.reset()` on each `blur` of `target`, so that the keys whose
+ * keyup was lost in another window are not held anymore. A
+ * `KeyHoldMatcher` or a `KeyInputMatcher` can be passed as `tracker` too.
+ *
+ * @param target The `window` by default.
+ * @returns A function that removes the listener.
+ */
+export function resetOnBlur(
+  tracker: { reset(): void },
+  target: EventTarget = window,
+): () => void {
+  const listener = () => {
+    tracker.reset();
+  };
+  target.addEventListener("blur", listener);
+  return () => {
+    target.removeEventListener("blur", listener);
+  };
 }
 
 class Stroke implements KeyStroke {

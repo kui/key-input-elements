@@ -44,10 +44,10 @@ export function mixinKeyInput(
       return new RegExp(ignore);
     }
 
-    get value() {
+    override get value() {
       return super.value;
     }
-    set value(v) {
+    override set value(v) {
       super.value = v;
       if (document.activeElement === this) {
         this.select();
@@ -83,7 +83,7 @@ export function mixinKeyInput(
     static get observedAttributes() {
       return ["type"];
     }
-    attributeChangedCallback(
+    override attributeChangedCallback(
       name: string,
       oldValue: string | null,
       newValue: string | null,

@@ -41,7 +41,7 @@
     "fix:prettier": "prettier --write .",
     "fix": "run-s fix:*",
     "clean:build": "node -e \"for (const d of ['js', 'types']) require('fs').rmSync(d, { recursive: true, force: true })\"",
-    "clean:docs": "rm -fr docs/{ts,js}",
+    "clean:docs": "node -e \"for (const d of ['docs/js', 'docs/ts']) require('fs').rmSync(d, { recursive: true, force: true })\"",
     "clean": "run-s clean:*",
     "serve-docs": "http-server -c=-1 docs",
     "watch:ts": "tsc --watch --preserveWatchOutput --project ts",

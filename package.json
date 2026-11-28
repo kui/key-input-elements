@@ -3,22 +3,30 @@
   "version": "2.0.0",
   "description": "custom elements to input key press events",
   "type": "module",
+  "main": "./js/key-input-registerer.js",
+  "types": "./types/key-input-registerer.d.ts",
   "exports": {
     ".": {
-      "import": "./js/key-input-registerer.js",
-      "types": "./types/key-input-registerer.d.ts"
+      "types": "./types/key-input-registerer.d.ts",
+      "default": "./js/key-input-registerer.js"
     },
     "./event-matchers/key-hold": {
-      "import": "./js/event-matchers/key-hold.js",
-      "types": "./types/event-matchers/key-hold.d.ts"
+      "types": "./types/event-matchers/key-hold.d.ts",
+      "default": "./js/event-matchers/key-hold.js"
     },
     "./event-matchers/key-input": {
-      "import": "./js/event-matchers/key-input.js",
-      "types": "./types/event-matchers/key-input.d.ts"
-    }
+      "types": "./types/event-matchers/key-input.d.ts",
+      "default": "./js/event-matchers/key-input.js"
+    },
+    "./package.json": "./package.json"
   },
+  "files": [
+    "js",
+    "types",
+    "ts/**/*.ts"
+  ],
   "scripts": {
-    "prepare": "npm run build:ts",
+    "prepare": "run-s clean:build build:ts",
     "test": "jest",
     "build:ts": "tsc --project ts",
     "build:docs": "cp -vur ts js docs",
@@ -27,10 +35,13 @@
     "lint:prettier": "prettier --check .",
     "lint:ts": "tsc --noEmit --project ts",
     "lint": "run-p -l lint:*",
+    "check:package": "publint && attw --pack . --profile esm-only",
     "fix:eslint": "eslint . --fix",
     "fix:prettier": "prettier --write .",
     "fix": "run-s fix:*",
-    "clean": "rm -fr js types docs/{ts,js}",
+    "clean:build": "node -e \"for (const d of ['js', 'types']) require('fs').rmSync(d, { recursive: true, force: true })\"",
+    "clean:docs": "rm -fr docs/{ts,js}",
+    "clean": "run-s clean:*",
     "serve-docs": "http-server -c=-1 docs",
     "watch:ts": "tsc --watch --preserveWatchOutput --project ts",
     "watch:js": "onchange 'js/**/*.js' -- npm run build:docs",
@@ -44,6 +55,7 @@
   "author": "Keiichiro Ui",
   "license": "MIT",
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@eslint/js": "^10.0.1",
     "@types/jest": "^30.0.0",
     "eslint": "^10.15.0",
@@ -54,11 +66,19 @@
     "npm-run-all2": "^9.1.0",
     "onchange": "^7.1.0",
     "prettier": "^3.10.1",
+    "publint": "^0.3.25",
     "ts-jest": "^29.4.15",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0"
   },
-  "repository": "https://github.com/kui/key-input-elements.git",
+  "homepage": "https://kui.github.io/key-input-elements/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kui/key-input-elements.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kui/key-input-elements/issues"
+  },
   "devEngines": {
     "runtime": {
       "name": "node",

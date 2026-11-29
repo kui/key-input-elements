@@ -189,3 +189,73 @@
     Display <code>true</code> if you hold <code>ShiftLeft + KeyA + KeyS</code>.
   </dd>
 </dl>
+
+<h3>Match with Several Patterns: <code>KeyHoldTracker</code></h3>
+
+<p>
+  <code>KeyHoldTracker</code> keeps the held keys once for all the patterns, so
+  each event is passed to it only once. <code>holds()</code> answers by the rule
+  of <code>KeyHoldMatcher</code>, and <code>is()</code> by the rule of
+  <code>KeyInputMatcher</code>.
+</p>
+
+<p>
+  Press any key in the following input element. The tracker is asked for
+  <code>KeyA</code>, <code>Shift + KeyA</code> and <code>Shift + KeyS</code>.
+  <code>resetOnBlur(keys, keyinput3)</code> calls <code>keys.reset()</code> when
+  the input element loses the focus, so a keyup that went elsewhere does not
+  leave the key held.
+</p>
+
+<script type="module">
+  import { KeyHoldTracker, resetOnBlur } from "./js/key-hold-tracker.js";
+  import { KeyInput } from "./js/key-input.js";
+  window.addEventListener("DOMContentLoaded", () => {
+    console.log("Setting up 'hold tracker' example");
+
+    const keys = new KeyHoldTracker();
+    const a = KeyInput.parse("KeyA");
+    const shiftA = KeyInput.parse("Shift + KeyA");
+    const save = KeyInput.parse("Shift + KeyS");
+
+    const show = (stroke) => {
+      display6.value = stroke.holds(a);
+      display7.value = stroke.holds(shiftA);
+      display8.value = stroke.is(save);
+    };
+    keyinput3.addEventListener("keydown", (e) => {
+      show(keys.keydown(e));
+    });
+    keyinput3.addEventListener("keyup", (e) => {
+      show(keys.keyup(e));
+    });
+    resetOnBlur(keys, keyinput3);
+  });
+</script>
+
+<p>
+  <code>key-input</code> element:
+  <input is="key-input" id="keyinput3" multiple />
+</p>
+
+<dl>
+  <dt><code>holds(KeyA)</code></dt>
+  <dd>
+    result= <output id="display6"></output><br />
+    Display <code>true</code> while <code>KeyA</code> is held.
+  </dd>
+
+  <dt><code>holds(Shift + KeyA)</code></dt>
+  <dd>
+    result= <output id="display7"></output><br />
+    Display <code>true</code> while <code>KeyA</code> is held with any
+    <code>Shift</code> key.
+  </dd>
+
+  <dt><code>is(Shift + KeyS)</code></dt>
+  <dd>
+    result= <output id="display8"></output><br />
+    Display <code>true</code> if the latest event is
+    <code>Shift + KeyS</code> with no other keys held.
+  </dd>
+</dl>

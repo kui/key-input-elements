@@ -28,6 +28,8 @@ describe("KeyInput.parse", () => {
     "Shift",
     "Ctrl + Shift",
     "KeyA + Shift",
+    "KeyA + shift",
+    "KeyA + Shift + KeyB",
   ])("returns null with a warning for the invalid pattern %j", (pattern) => {
     expect(KeyInput.parse(pattern)).toBeNull();
     expect(warn).toHaveBeenCalledTimes(1);

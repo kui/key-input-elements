@@ -5,7 +5,14 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  globalIgnores(["js", "types", "docs", "test-results", "coverage"]),
+  globalIgnores([
+    "js",
+    "types",
+    "docs",
+    "test-results",
+    "coverage",
+    ".stryker-tmp",
+  ]),
   js.configs.recommended,
   {
     files: ["*.ts", "{ts,tests,e2e}/**/*.ts"],

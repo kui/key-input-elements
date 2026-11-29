@@ -4,3 +4,5 @@
 /types/
 /test-results/
 /coverage/
+/.stryker-tmp/
+/reports/

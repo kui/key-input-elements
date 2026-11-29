@@ -21,6 +21,32 @@ describe("CodeHistory", () => {
       expect(h.codes("newerToOlder")).toEqual(["KeyA", "KeyB"]);
     });
   });
+  describe("fromCodes", () => {
+    it("should put the codes in the given order", () => {
+      const olderToNewer = CodeHistory.fromCodes(
+        ["KeyA", "KeyB"],
+        "olderToNewer",
+      );
+      expect(olderToNewer.codes("newerToOlder")).toEqual(["KeyB", "KeyA"]);
+
+      const newerToOlder = CodeHistory.fromCodes(
+        ["KeyA", "KeyB"],
+        "newerToOlder",
+      );
+      expect(newerToOlder.codes("newerToOlder")).toEqual(["KeyA", "KeyB"]);
+    });
+  });
+  describe("remove", () => {
+    it("should forget the code", () => {
+      const h = new CodeHistory();
+      h.put("KeyA");
+
+      h.remove("KeyA");
+
+      expect(h.has("KeyA")).toBe(false);
+      expect(h.codes("newerToOlder")).toEqual([]);
+    });
+  });
   describe("equals", () => {
     it("should return true if the histories are same", () => {
       const h1 = new CodeHistory();
@@ -62,6 +88,25 @@ describe("CodeHistory", () => {
       h2.put("KeyB");
       expect(h1.equals(h2)).toBe(false);
       expect(h1.equals(h2, { ignoreMod: true })).toBe(true);
+    });
+  });
+  describe("toString", () => {
+    it("should list the codes from newer to older", () => {
+      const h = CodeHistory.fromCodes(["KeyA", "KeyB"], "olderToNewer");
+
+      expect(h.toString()).toBe("CodeHistory(KeyB, KeyA)");
+    });
+  });
+  describe("isSubsetOf", () => {
+    it("should ignore the raw modifier keys with ignoreMod", () => {
+      const h1 = new CodeHistory();
+      h1.put("ShiftLeft");
+      h1.put("KeyA");
+      const h2 = new CodeHistory();
+      h2.put("KeyA");
+
+      expect(h1.isSubsetOf(h2, { ignoreMod: false })).toBe(false);
+      expect(h1.isSubsetOf(h2, { ignoreMod: true })).toBe(true);
     });
   });
 });

@@ -5,6 +5,8 @@
 /docs/ts/
 /test-results/
 /coverage/
+/.stryker-tmp/
+/reports/
 *.tgz
 
 .lock-wscript

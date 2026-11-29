@@ -1,4 +1,11 @@
+import { CodeHistory } from "../ts/code-history.ts";
 import { KeyInput } from "../ts/key-input.ts";
+
+function parse(pattern: string): KeyInput {
+  const parsed = KeyInput.parse(pattern);
+  if (!parsed) throw new Error(`Unexpected null for the pattern: ${pattern}`);
+  return parsed;
+}
 
 describe("KeyInput.parse", () => {
   let warn: jest.SpyInstance;
@@ -33,6 +40,7 @@ describe("KeyInput.parse", () => {
   ])("returns null with a warning for the invalid pattern %j", (pattern) => {
     expect(KeyInput.parse(pattern)).toBeNull();
     expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith("Invalid key pattern: %s", pattern);
   });
 
   it("parses a modifier key code as a normal key", () => {
@@ -68,5 +76,38 @@ describe("KeyInput.parse", () => {
     expect(k?.history.codes("olderToNewer")).toEqual(history);
     expect(k?.ctrlKey).toBe(ctrlKey);
     expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("keeps the held keys in toString() by default", () => {
+    expect(parse("Ctrl + KeyA + KeyB").toString()).toBe("Ctrl + KeyA + KeyB");
+  });
+
+  it("keeps raw modifier codes in the history with rawMod", () => {
+    expect(parse("ShiftLeft + KeyA").toString({ rawMod: true })).toBe(
+      "ShiftLeft + KeyA",
+    );
+  });
+
+  it("keeps the older keys in order in toString()", () => {
+    expect(parse("KeyA + KeyB + KeyC").toString()).toBe("KeyA + KeyB + KeyC");
+  });
+
+  it("compares modifier flags by default in isSubsetOf()", () => {
+    expect(parse("Ctrl + KeyA").isSubsetOf(parse("KeyA"))).toBe(false);
+    expect(parse("KeyA").isSubsetOf(parse("Ctrl + KeyA"))).toBe(true);
+  });
+
+  it("ignores the raw modifier codes in the history in isSubsetOf()", () => {
+    const held = new KeyInput(
+      { code: "KeyA" },
+      CodeHistory.fromCodes(["ShiftLeft", "KeyA"], "olderToNewer"),
+    );
+    const plain = new KeyInput(
+      { code: "KeyA" },
+      CodeHistory.fromCodes(["KeyA"], "olderToNewer"),
+    );
+
+    expect(held.isSubsetOf(plain)).toBe(true);
+    expect(held.isSubsetOf(plain, true)).toBe(false);
   });
 });

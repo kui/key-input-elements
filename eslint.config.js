@@ -5,10 +5,10 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  globalIgnores(["js", "types", "docs"]),
+  globalIgnores(["js", "types", "docs", "test-results"]),
   js.configs.recommended,
   {
-    files: ["*.ts", "{ts,tests}/**/*.ts"],
+    files: ["*.ts", "{ts,tests,e2e}/**/*.ts"],
     extends: [
       tseslint.configs.strictTypeChecked,
       tseslint.configs.stylisticTypeChecked,

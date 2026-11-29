@@ -43,6 +43,20 @@ describe("KeyInput.parse", () => {
   });
 
   it.each([
+    ["constructor", "constructor", ["constructor"]],
+    ["constructor + KeyA", "KeyA", ["constructor", "KeyA"]],
+    ["toString", "toString", ["toString"]],
+  ])(
+    "parses %j as key codes, not as modifier names",
+    (pattern, code, history) => {
+      const k = KeyInput.parse(pattern);
+      expect(k?.code).toBe(code);
+      expect(k?.history.codes("olderToNewer")).toEqual(history);
+      expect(warn).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
     ["KeyA", "KeyA", ["KeyA"], false],
     [" KeyA ", "KeyA", ["KeyA"], false],
     ["Ctrl + KeyA", "KeyA", ["KeyA"], true],

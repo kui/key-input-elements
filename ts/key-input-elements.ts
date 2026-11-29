@@ -78,6 +78,11 @@ export function mixinKeyInput(
       this.addEventListener("focus", () => {
         this.select();
       });
+      // A keyup goes elsewhere when the focus moves while a key is held, so
+      // the code would stay held. Forget the held codes on blur.
+      this.addEventListener("blur", () => {
+        this.history.clear();
+      });
     }
 
     static get observedAttributes() {

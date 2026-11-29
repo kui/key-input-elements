@@ -2,7 +2,7 @@
   "compilerOptions": {
     "skipLibCheck": true,
     "lib": ["ESNext", "DOM"],
-    "types": ["jest"],
+    "types": ["jest", "node"],
     "isolatedModules": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,

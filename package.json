@@ -36,6 +36,8 @@
   "scripts": {
     "prepare": "run-s clean:build build:ts",
     "test": "jest",
+    "pretest:e2e": "npm run docs",
+    "test:e2e": "playwright test",
     "build:ts": "tsc --project ts",
     "build:docs": "node -e \"for (const d of ['ts', 'js']) require('fs').cpSync(d, 'docs/' + d, { recursive: true })\"",
     "docs": "run-s build:ts build:docs",
@@ -66,7 +68,9 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.10",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.14.0",

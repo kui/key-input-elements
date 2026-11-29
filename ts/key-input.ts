@@ -94,8 +94,10 @@ export class KeyInput implements KeyInputLike {
    *
    * @returns `null` if the pattern is empty or contains only whitespace,
    * which means no key is assigned. Also `null` if any key in the pattern is
-   * empty, such as `Ctrl +` or `KeyA + + KeyB`, because such a pattern never
-   * matches.
+   * empty, such as `Ctrl +` or `KeyA + + KeyB`, or if a modifier name comes
+   * after the leading modifier keys, such as `Ctrl` or `KeyA + Shift`,
+   * because such a pattern never matches. To match a modifier key itself,
+   * use its key code such as `ShiftLeft`.
    */
   static parse(pattern: string): KeyInput | null {
     const trimmed = pattern.trim();
@@ -115,6 +117,16 @@ export class KeyInput implements KeyInputLike {
       if (!isModName(m)) break;
       key[`${m}Key`] = true;
       modCount++;
+    }
+
+    // A modifier name is valid only before the other keys, because no key
+    // code is named like a modifier. A pattern that keeps one as a key,
+    // such as `Ctrl` or `KeyA + Shift`, would never match.
+    for (const s of splitted.slice(modCount)) {
+      if (isModName(s.toLowerCase())) {
+        console.warn("Invalid key pattern: %s", pattern);
+        return null;
+      }
     }
 
     // Parse holding keys

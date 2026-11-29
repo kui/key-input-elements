@@ -74,6 +74,7 @@ KeyInput.parse("ShiftLeft + KeyA").toString(); // "Shift + KeyA"
 
 - An empty pattern, or one with only whitespace, means that no key is assigned. It returns `null` without a warning.
 - A pattern with an empty key, such as `Ctrl +` or `KeyA + + KeyB`, is invalid. It returns `null` and logs a warning.
+- A pattern that names a modifier key after the leading modifier keys, such as `Ctrl`, `Shift` or `Ctrl + Shift`, is invalid. It returns `null` and logs a warning, because no key code is named like a modifier. Use the key code such as `ShiftLeft` to match a modifier key itself.
 
 ```js
 import { KeyInputMatcher } from "key-input-elements/event-matchers/key-input";

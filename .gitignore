@@ -4,6 +4,7 @@
 /docs/js/
 /docs/ts/
 /test-results/
+/coverage/
 *.tgz
 
 .lock-wscript

@@ -3,6 +3,9 @@ import type { JestConfigWithTsJest } from "ts-jest";
 const config: JestConfigWithTsJest = {
   roots: ["<rootDir>/tests"],
   testMatch: ["**/*.test.ts"],
+  collectCoverageFrom: ["<rootDir>/ts/**/*.ts"],
+  coverageDirectory: "<rootDir>/coverage",
+  coverageReporters: ["text", "lcov"],
   moduleNameMapper: {
     // Workaround:
     // ts-jest cannot import ts files with .js extension.

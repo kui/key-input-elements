@@ -13,7 +13,7 @@ export const allModKeyCodes = new Set(
   Object.values(modKeyCodes).flatMap((s) => [...s]),
 );
 export function isModName(name: string): name is ModName {
-  return Boolean((modKeyCodes as Record<string, unknown>)[name]);
+  return Object.hasOwn(modKeyCodes, name);
 }
 export function isModKeyCode(code: string, mod?: ModName) {
   return mod ? modKeyCodes[mod].has(code) : allModKeyCodes.has(code);

@@ -17,13 +17,28 @@ describe("KeyInput.parse", () => {
     },
   );
 
-  it.each(["+", "Ctrl +", "Ctrl + ", "KeyA +", "+ KeyA", "KeyA + + KeyB"])(
-    "returns null with a warning for the invalid pattern %j",
-    (pattern) => {
-      expect(KeyInput.parse(pattern)).toBeNull();
-      expect(warn).toHaveBeenCalledTimes(1);
-    },
-  );
+  it.each([
+    "+",
+    "Ctrl +",
+    "Ctrl + ",
+    "KeyA +",
+    "+ KeyA",
+    "KeyA + + KeyB",
+    "Ctrl",
+    "Shift",
+    "Ctrl + Shift",
+    "KeyA + Shift",
+  ])("returns null with a warning for the invalid pattern %j", (pattern) => {
+    expect(KeyInput.parse(pattern)).toBeNull();
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it("parses a modifier key code as a normal key", () => {
+    const k = KeyInput.parse("ShiftLeft");
+    expect(k?.code).toBe("ShiftLeft");
+    expect(k?.shiftKey).toBe(true);
+    expect(warn).not.toHaveBeenCalled();
+  });
 
   it.each([
     ["KeyA", "KeyA", ["KeyA"], false],

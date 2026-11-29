@@ -102,6 +102,21 @@ describe("KeyHoldTracker", () => {
     }
   });
 
+  it("does not warn for the expected event types", () => {
+    const warn = jest
+      .spyOn(console, "warn")
+      .mockImplementation(() => undefined);
+    try {
+      const tracker = new KeyHoldTracker();
+      tracker.keydown({ type: "keydown", code: "KeyA" });
+      tracker.keyup({ type: "keyup", code: "KeyA" });
+
+      expect(warn).not.toHaveBeenCalled();
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it("is listed in the package exports", () => {
     const pkg = JSON.parse(readFileSync("package.json", "utf8")) as {
       exports: Record<string, unknown>;

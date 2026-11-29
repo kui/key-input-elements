@@ -86,7 +86,7 @@ class FakeInputElement extends EventTarget {
 }
 
 function keydown(code: string): Event {
-  return Object.assign(new Event("keydown"), { code });
+  return Object.assign(new Event("keydown", { cancelable: true }), { code });
 }
 
 function keyup(code: string): Event {
@@ -190,6 +190,15 @@ describe("mixinKeyInput", () => {
     expect(el.value).toBe("KeyB");
   });
 
+  it("keeps only the newest key without multiple", () => {
+    const el = createElement();
+
+    el.dispatchEvent(keydown("KeyA"));
+    el.dispatchEvent(keydown("KeyB"));
+
+    expect(el.value).toBe("KeyB");
+  });
+
   it("ignores the keys while it is read only", () => {
     const el = createElement();
     el.readOnly = true;
@@ -215,6 +224,7 @@ describe("mixinKeyInput", () => {
 
     el.rawMod = true;
     expect(el.hasAttribute("raw-mod")).toBe(true);
+    expect(el.getAttribute("raw-mod")).toBe("");
 
     el.rawMod = false;
     expect(el.hasAttribute("raw-mod")).toBe(false);
@@ -222,12 +232,15 @@ describe("mixinKeyInput", () => {
 
   it("sets and removes the ignore attribute", () => {
     const el = createElement();
+    expect(el.ignoreRegExp).toBeNull();
 
     el.ignore = "^KeyB$";
     expect(el.ignore).toBe("^KeyB$");
+    expect(el.ignoreRegExp?.source).toBe("^KeyB$");
 
     el.ignore = null;
     expect(el.ignore).toBeNull();
+    expect(el.hasAttribute("ignore")).toBe(false);
   });
 
   it("leaves the value and the change event alone for an ignored code", () => {
@@ -240,6 +253,36 @@ describe("mixinKeyInput", () => {
 
     expect(el.value).toBe("");
     expect(changed).not.toHaveBeenCalled();
+  });
+
+  it("dispatches a bubbling change event when it takes a key", () => {
+    const el = createElement();
+    let event: Event | undefined;
+    el.addEventListener("change", (e) => {
+      event = e;
+    });
+
+    el.dispatchEvent(keydown("KeyA"));
+
+    expect(event?.bubbles).toBe(true);
+  });
+
+  it("prevents the default action for a key it takes", () => {
+    const el = createElement();
+    const event = keydown("KeyA");
+
+    el.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it("leaves the default action alone for a lone modifier", () => {
+    const el = createElement();
+    const event = keydown("ShiftLeft");
+
+    el.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
   });
 
   it("selects the value when it is set while the element has the focus", () => {
@@ -288,6 +331,53 @@ describe("mixinKeyInput", () => {
       ))() as unknown as FakeInputElement;
 
       expect(warn).toHaveBeenCalledWith("KeyInputElement: type must be text");
+      expect(el.hasAttribute("type")).toBe(false);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("does not warn about the type when it is text", () => {
+    const warn = jest
+      .spyOn(console, "warn")
+      .mockImplementation(() => undefined);
+    try {
+      const el = createElement();
+
+      expect(warn).not.toHaveBeenCalled();
+      expect(el.hasAttribute("type")).toBe(false);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("ignores the change of an attribute other than type", () => {
+    const el = createElement();
+    el.setAttribute("type", "text");
+    const warn = jest
+      .spyOn(console, "warn")
+      .mockImplementation(() => undefined);
+    try {
+      el.attributeChangedCallback("multiple", null, "");
+
+      expect(warn).not.toHaveBeenCalled();
+      expect(el.hasAttribute("multiple")).toBe(false);
+      expect(el.getAttribute("type")).toBe("text");
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("keeps a type attribute of text from warning", () => {
+    const el = createElement();
+    el.setAttribute("type", "text");
+    const warn = jest
+      .spyOn(console, "warn")
+      .mockImplementation(() => undefined);
+    try {
+      el.attributeChangedCallback("type", null, "text");
+
+      expect(warn).not.toHaveBeenCalled();
       expect(el.hasAttribute("type")).toBe(false);
     } finally {
       warn.mockRestore();

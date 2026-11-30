@@ -5,6 +5,7 @@
   "mutate": ["ts/**/*.ts", "!ts/types/**"],
   "reporters": ["clear-text"],
   "coverageAnalysis": "perTest",
+  "thresholds": { "high": 95, "low": 90, "break": 95 },
   "jest": {
     "projectType": "custom",
     "configFile": "jest.config.ts"

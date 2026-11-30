@@ -6,6 +6,9 @@ const config: JestConfigWithTsJest = {
   collectCoverageFrom: ["<rootDir>/ts/**/*.ts"],
   coverageDirectory: "<rootDir>/coverage",
   coverageReporters: ["text", "lcov"],
+  coverageThreshold: {
+    global: { statements: 99, branches: 95, functions: 99, lines: 99 },
+  },
   moduleNameMapper: {
     // Workaround:
     // ts-jest cannot import ts files with .js extension.

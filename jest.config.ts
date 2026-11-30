@@ -25,7 +25,7 @@ const config: JestConfigWithTsJest = {
         tsconfig: {
           isolatedModules: true,
           module: "CommonJS",
-          target: "ES2022",
+          target: "ES2023",
         },
       },
     ],

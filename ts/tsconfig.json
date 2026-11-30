@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "lib": ["ESNext", "DOM"],
+    "lib": ["ES2023", "DOM"],
     "types": [],
     "isolatedModules": true,
     "noImplicitOverride": true,
@@ -8,7 +8,7 @@
     "noFallthroughCasesInSwitch": true,
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,
-    "target": "ES2020",
+    "target": "ES2023",
     "module": "Node16",
     "declaration": true,
     "declarationMap": true,

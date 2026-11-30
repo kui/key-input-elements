@@ -35,6 +35,8 @@
   ],
   "scripts": {
     "prepare": "run-s clean:build build:ts",
+    "preversion": "run-s lint test",
+    "postversion": "git push --follow-tags",
     "test": "jest",
     "test:coverage": "jest --coverage",
     "test:mutation": "stryker run",
